@@ -1,0 +1,182 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """
+[](seg1)\
+$os\
+$username\
+[](bg:seg2 fg:seg1)\
+$directory\
+[](bg:seg3 fg:seg2)\
+$git_branch\
+$git_status\
+[](fg:seg3 bg:seg4)\
+$c\
+$rust\
+$golang\
+$nodejs\
+$php\
+$java\
+$kotlin\
+$haskell\
+$python\
+[](fg:seg4 bg:seg5)\
+$conda\
+[](fg:seg5 bg:seg6)\
+$time\
+[ ](fg:seg6)\
+$cmd_duration\
+$line_break\
+$character"""
+
+palette = 'mono'
+
+[os]
+disabled = false
+style = "bg:seg1 fg:fg_dark"
+
+[os.symbols]
+Windows = ""
+Ubuntu = "󰕈"
+SUSE = ""
+Raspbian = "󰐿"
+Mint = "󰣭"
+Macos = "󰀵"
+Manjaro = ""
+Linux = "󰌽"
+Gentoo = "󰣨"
+Fedora = "󰣛"
+Alpine = ""
+Amazon = ""
+Android = ""
+Arch = "󰣇"
+Artix = "󰣇"
+CentOS = ""
+Debian = "󰣚"
+Redhat = "󱄛"
+RedHatEnterprise = "󱄛"
+
+[username]
+show_always = true
+style_user = "bg:seg1 fg:fg_dark"
+style_root = "bg:seg1 fg:fg_dark"
+format = '[ $user]($style)'
+
+[directory]
+style = "bg:seg2 fg:fg_dark"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = "󰝚 "
+"Pictures" = " "
+"Developer" = "󰲋 "
+
+[git_branch]
+symbol = ""
+style = "bg:seg3"
+format = '[[ $symbol $branch ](fg:fg_light bg:seg3)]($style)'
+
+[git_status]
+style = "bg:seg3"
+format = '[[($all_status$ahead_behind )](fg:fg_light bg:seg3)]($style)'
+
+[nodejs]
+symbol = ""
+style = "bg:seg4"
+format = '[[ $symbol( $version) ](fg:fg_light bg:seg4)]($style)'
+
+[c]
+symbol = " "
+style = "bg:seg4"
+format = '[[ $symbol( $version) ](fg:fg_light bg:seg4)]($style)'
+
+[rust]
+symbol = ""
+style = "bg:seg4"
+format = '[[ $symbol( $version) ](fg:fg_light bg:seg4)]($style)'
+
+[golang]
+symbol = ""
+style = "bg:seg4"
+format = '[[ $symbol( $version) ](fg:fg_light bg:seg4)]($style)'
+
+[php]
+symbol = ""
+style = "bg:seg4"
+format = '[[ $symbol( $version) ](fg:fg_light bg:seg4)]($style)'
+
+[java]
+symbol = " "
+style = "bg:seg4"
+format = '[[ $symbol( $version) ](fg:fg_light bg:seg4)]($style)'
+
+[kotlin]
+symbol = ""
+style = "bg:seg4"
+format = '[[ $symbol( $version) ](fg:fg_light bg:seg4)]($style)'
+
+[haskell]
+symbol = ""
+style = "bg:seg4"
+format = '[[ $symbol( $version) ](fg:fg_light bg:seg4)]($style)'
+
+[python]
+symbol = ""
+style = "bg:seg4"
+format = '[[ $symbol( $version)(\(#$virtualenv\)) ](fg:fg_light bg:seg4)]($style)'
+
+[docker_context]
+symbol = ""
+style = "bg:seg5"
+format = '[[ $symbol( $context) ](fg:fg_light bg:seg5)]($style)'
+
+[conda]
+symbol = "  "
+style = "fg:fg_light bg:seg5"
+format = '[$symbol$environment ]($style)'
+ignore_base = false
+
+[time]
+disabled = false
+time_format = "%R"
+style = "bg:seg6"
+format = '[[  $time ](fg:fg_light bg:seg6)]($style)'
+
+[line_break]
+disabled = true
+
+[character]
+disabled = false
+success_symbol = '[❯](bold fg:fg_light)'
+error_symbol = '[❯](bold fg:fg_dim)'
+vimcmd_symbol = '[❮](bold fg:fg_light)'
+vimcmd_replace_one_symbol = '[❮](bold fg:fg_dim)'
+vimcmd_replace_symbol = '[❮](bold fg:fg_dim)'
+vimcmd_visual_symbol = '[❮](bold fg:fg_light)'
+
+[cmd_duration]
+show_milliseconds = true
+format = " in $duration "
+style = "fg:fg_dim"
+disabled = false
+show_notifications = true
+min_time_to_notify = 45000
+
+[palettes.mono]
+# foregrounds
+fg_dark  = "#16171a"   # near-black text on light segments
+fg_light = "#cdd0d6"   # light gray text on dark segments
+fg_dim   = "#8b8e96"   # dimmed accents (duration, error prompt)
+
+# segment backgrounds — light → dark ramp, left to right
+seg1 = "#cdd0d6"   # os / username (lightest, name tag)
+seg2 = "#9a9da6"   # directory
+seg3 = "#6b6e78"   # git
+seg4 = "#494c54"   # languages
+seg5 = "#34363d"   # conda / docker
+seg6 = "#232429"   # time (darkest)
+
+bg   = "#0e0e10"
