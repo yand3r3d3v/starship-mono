@@ -26,7 +26,7 @@ A minimal, monochrome powerline-style theme for [Starship](https://starship.rs/)
 
    ```bash
    mkdir -p ~/.config
-   curl -o ~/.config/starship.toml https://raw.githubusercontent.com/<your-username>/starship-mono/main/starship.toml
+   curl -o ~/.config/starship.toml https://raw.githubusercontent.com/yand3r3d3v/starship-mono/main/starship.toml
    ```
 
 3. Make sure Starship is initialized in your shell config (`~/.zshrc`, `~/.bashrc`, etc.):
@@ -82,7 +82,7 @@ This project is licensed under the [MIT License](LICENSE).
 
    ```bash
    mkdir -p ~/.config
-   curl -o ~/.config/starship.toml https://raw.githubusercontent.com/<your-username>/starship-mono/main/starship.toml
+   curl -o ~/.config/starship.toml https://raw.githubusercontent.com/yand3r3d3v/starship-mono/main/starship.toml
    ```
 
 3. Убедитесь, что Starship инициализирован в конфиге вашей оболочки (`~/.zshrc`, `~/.bashrc` и т.д.):
